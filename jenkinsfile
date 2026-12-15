@@ -1,0 +1,17 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Golden AMI project checked out successfully'
+            }
+        }
+
+        stage('Build Information') {
+            steps {
+                echo 'Preparing for Packer and Ansible automation'
+            }
+        }
+    }
+}
