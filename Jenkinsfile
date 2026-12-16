@@ -42,15 +42,23 @@ pipeline {
             }
         }
 
-       stage('Packer Validate') {
-    steps {
-        sh "packer validate -var='ami_version=${params.AMI_VERSION}' golden-ami.pkr.hcl"
-    }
-}
+        stage('Packer Validate') {
+            steps {
+                withEnv(["AMI_VER=${params.AMI_VERSION}"]) {
+                    sh '''
+                        packer validate -var="ami_version=$AMI_VER" golden-ami.pkr.hcl
+                    '''
+                }
+            }
+        }
 
         stage('Build Golden AMI') {
             steps {
-                sh 'packer build -var="ami_version=${params.AMI_VERSION}" golden-ami.pkr.hcl'
+                withEnv(["AMI_VER=${params.AMI_VERSION}"]) {
+                    sh '''
+                        packer build -var="ami_version=$AMI_VER" golden-ami.pkr.hcl
+                    '''
+                }
             }
         }
     }
