@@ -1,5 +1,14 @@
+```groovy
 pipeline {
     agent any
+
+    parameters {
+        string(
+            name: 'AMI_VERSION',
+            defaultValue: '1.0.0',
+            description: 'Enter Golden AMI version (Example: 1.2.0)'
+        )
+    }
 
     stages {
 
@@ -16,6 +25,18 @@ pipeline {
             }
         }
 
+        stage('Validate AMI Version') {
+            steps {
+                script {
+                    if (!(params.AMI_VERSION ==~ /^\d+\.\d+\.\d+$/)) {
+                        error('Invalid AMI version. Use format X.Y.Z')
+                    }
+
+                    echo "AMI Version: ${params.AMI_VERSION}"
+                }
+            }
+        }
+
         stage('Packer Initialize') {
             steps {
                 sh 'packer init golden-ami.pkr.hcl'
@@ -24,14 +45,29 @@ pipeline {
 
         stage('Packer Validate') {
             steps {
-                sh 'packer validate golden-ami.pkr.hcl'
+                sh 'packer validate -var="ami_version=${params.AMI_VERSION}" golden-ami.pkr.hcl'
             }
         }
 
         stage('Build Golden AMI') {
             steps {
-                sh 'packer build golden-ami.pkr.hcl'
+                sh 'packer build -var="ami_version=${params.AMI_VERSION}" golden-ami.pkr.hcl'
             }
         }
     }
+
+    post {
+        success {
+            echo 'Golden AMI created successfully!'
+        }
+
+        failure {
+            echo 'Golden AMI pipeline failed. Check console output.'
+        }
+
+        always {
+            echo 'Golden AMI pipeline execution completed.'
+        }
+    }
 }
+```
