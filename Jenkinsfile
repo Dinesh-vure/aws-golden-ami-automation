@@ -42,11 +42,11 @@ pipeline {
             }
         }
 
-        stage('Packer Validate') {
-            steps {
-                sh 'packer validate -var="ami_version=${params.AMI_VERSION}" golden-ami.pkr.hcl'
-            }
-        }
+       stage('Packer Validate') {
+    steps {
+        sh "packer validate -var='ami_version=${params.AMI_VERSION}' golden-ami.pkr.hcl"
+    }
+}
 
         stage('Build Golden AMI') {
             steps {
