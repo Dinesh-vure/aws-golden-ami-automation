@@ -16,15 +16,15 @@ pipeline {
             }
         }
 
-        stage('Packer Validate') {
-            steps {
-                sh 'packer validate golden-ami.pkr.hcl'
-            }
-        }
-
         stage('Packer Initialize') {
             steps {
                 sh 'packer init golden-ami.pkr.hcl'
+            }
+        }
+
+        stage('Packer Validate') {
+            steps {
+                sh 'packer validate golden-ami.pkr.hcl'
             }
         }
 
