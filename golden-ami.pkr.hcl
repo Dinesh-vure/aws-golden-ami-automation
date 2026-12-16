@@ -1,3 +1,8 @@
+variable "ami_version" {
+  type    = string
+  default = "1.0.0"
+}
+
 packer {
   required_plugins {
     amazon = {
@@ -15,7 +20,8 @@ packer {
 source "amazon-ebs" "golden_ami" {
   region        = "us-east-1"
   instance_type = "t2.micro"
-  ami_name      = "dinesh-ansible-golden-ami-{{timestamp}}"
+
+  ami_name = "dinesh-ansible-golden-ami-${var.ami_version}-{{timestamp}}"
 
   source_ami_filter {
     filters = {
