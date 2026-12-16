@@ -1,3 +1,4 @@
+cat > Jenkinsfile <<'EOF'
 pipeline {
     agent any
 
@@ -34,17 +35,5 @@ pipeline {
             }
         }
     }
-}pipeline {
-        stage('Packer Version') {
-            steps {
-                echo 'Preparing Packer build'
-            }
-        }
-
-        stage('Build Information') {
-            steps {
-                echo 'Packer and Ansible Golden AMI automation'
-            }
-        }
-    }
 }
+EOF
